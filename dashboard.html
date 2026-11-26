@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard • Luxeora Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-200">
+    <!-- HEADER SEMANTIK -->
+    <header class="bg-gray-900 text-white text-center p-10 relative">
+      <!-- TOMBOL LOGIN / AKUN DI POJOK KANAN ATAS -->
+      <div
+        id="authContainer"
+        class="absolute top-5 right-5 flex items-center gap-3"
+      >
+        <a
+          href="login.html"
+          class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-4 py-2 rounded-lg text-sm shadow-md transition"
+        >
+          Login / Register
+        </a>
+      </div>
+
+      <h1 class="text-5xl font-bold text-yellow-500">Luxeora Store</h1>
+      <p class="mt-3 text-lg">
+        Selamat Datang Di Toko Fashion Branded Premium & Elegan
+      </p>
+    </header>
+
+    <!-- NAV SEMANTIK -->
+    <nav class="bg-blue-500 sticky top-0 z-50">
+      <ul class="flex justify-center flex-wrap">
+        <li>
+          <a
+            href="#home"
+            class="block px-6 py-4 text-white font-bold hover:bg-yellow-500 hover:text-black transition duration-300"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="#terlaris"
+            class="block px-6 py-4 text-white font-bold hover:bg-yellow-500 hover:text-black transition duration-300"
+            >Produk Terlaris</a
+          >
+        </li>
+        <li>
+          <a
+            href="#promo"
+            class="block px-6 py-4 text-white font-bold hover:bg-yellow-500 hover:text-black transition duration-300"
+            >Promo</a
+          >
+        </li>
+        <li>
+          <a
+            href="#tentang"
+            class="block px-6 py-4 text-white font-bold hover:bg-yellow-500 hover:text-black transition duration-300"
+            >Tentang</a
+          >
+        </li>
+        <li>
+          <a
+            href="#kontak"
+            class="block px-6 py-4 text-white font-bold hover:bg-yellow-500 hover:text-black transition duration-300"
+            >Kontak</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <div class="max-w-7xl mx-auto p-5 flex gap-6 max-md:block">
+      <main id="konten" class="flex-1">
+        <section id="home"></section>
+        <section id="terlaris" class="mt-12"></section>
+        <section id="promo" class="mt-12"></section>
+        <section id="tentang" class="mt-12"></section>
+        <section id="kontak" class="mt-12"></section>
+      </main>
+
+      <aside class="bg-white p-6 rounded-xl shadow-lg w-80 h-fit max-md:w-full">
+        <h3 class="text-2xl font-bold">🔥 Promo Hari Ini</h3>
+        <ul class="mt-5 space-y-3">
+          <li>✅ Diskon hingga 30%</li>
+          <li>✅ Gratis Ongkir</li>
+          <li>✅ Voucher Belanja</li>
+          <li>✅ Produk Limited Edition</li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- POPUP GAMBAR PRODUK -->
+    <div
+      id="modalGambar"
+      class="hidden fixed inset-0 bg-black/80 items-center justify-center z-50"
+    >
+      <span
+        onclick="tutupGambar()"
+        class="absolute top-5 right-10 text-white text-5xl cursor-pointer"
+        >&times;</span
+      >
+      <img id="gambarBesar" class="max-w-[80%] max-h-[80%] rounded-xl" />
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-pink-500 text-white text-center p-8 mt-10">
+      <h3 class="text-xl font-bold text-yellow-500">© 2026 Luxeora Store</h3>
+      <p>WhatsApp : 0812-3456-7890</p>
+      <p>Email : luxeorastore@gmail.com</p>
+      <p>Alamat : Luxury Street No.10</p>
+      <p class="text-gray-400 mt-3">Luxury Fashion Store Premium & Elegan</p>
+    </footer>
+
+    <!-- SCRIPT LOGIKA DASHBOARD -->
+    <script>
+      let produkToko = [
+        {
+          nama: "Louis Vuitton Bag",
+          gambar:
+            "https://th.bing.com/th/id/OIP.1qh0S7JW0TNBaJ8T0T3ZAAHaEq?w=270&h=180&c=7",
+          deskripsi: "Tas Louis Vuitton original premium.",
+          dollar: "$1.150",
+          rupiah: "Rp18.000.000",
+          rating: "⭐",
+          ulasan: "(980 ulasan)",
+        },
+        {
+          nama: "Dior Perfume",
+          gambar:
+            "https://th.bing.com/th/id/OIP._LVbx-teuagDG1nOh1_K2gHaE0?w=310&h=201&c=7",
+          deskripsi: "Parfum mewah aroma elegan.",
+          dollar: "$220",
+          rupiah: "Rp3.500.000",
+          rating: "⭐⭐⭐⭐",
+          ulasan: "(750 ulasan)",
+        },
+        {
+          nama: "Rolex Watch",
+          gambar:
+            "https://th.bing.com/th/id/OIP.sCv7jkjynHADZw40-uiZOwHaHa?w=184&h=184&c=7",
+          deskripsi: "Jam tangan Rolex mewah original.",
+          dollar: "$2.250",
+          rupiah: "Rp35.000.000",
+          rating: "⭐⭐⭐⭐⭐",
+          ulasan: "(2K ulasan)",
+        },
+        {
+          nama: "Omega Seamaster",
+          gambar:
+            "https://th.bing.com/th/id/OIP.cG4c9Iu_dfGE9ah-m9Z3sQHaFl?w=228&h=187&c=7",
+          deskripsi: "Jam tangan premium kelas dunia.",
+          dollar: "$2.050",
+          rupiah: "Rp32.000.000",
+          rating: "⭐⭐⭐⭐☆",
+          ulasan: "(1.5K ulasan)",
+        },
+        {
+          nama: "Hermès Birkin Bag",
+          gambar:
+            "https://th.bing.com/th/id/OIP.hHd2ONeRjpkIF7yevywtQwHaGR?w=231&h=196&c=7",
+          deskripsi: "Tas eksklusif koleksi mewah.",
+          dollar: "$15.500",
+          rupiah: "Rp250.000.000",
+          rating: "⭐⭐⭐⭐⭐",
+          ulasan: "(650 ulasan)",
+        },
+        {
+          nama: "Gucci Hand Bag Promo",
+          gambar:
+            "https://th.bing.com/th/id/OIP.TwmBLrHbTwHx1Y2tv5cpnQHaHa?w=213&h=213&c=7",
+          deskripsi: "Tas Gucci premium promo spesial.",
+          dollar: "$650",
+          rupiah: "Rp10.500.000",
+          hargaLama: "Rp15.000.000",
+          promo: "Diskon 30%",
+          rating: "⭐⭐⭐⭐☆",
+          ulasan: "(1K ulasan)",
+        },
+      ];
+
+      window.onload = function () {
+        cekSesi();
+        renderKonten();
+      };
+
+      function cekSesi() {
+        let activeUser = localStorage.getItem("luxeora_logged_in");
+        let authContainer = document.getElementById("authContainer");
+
+        if (!activeUser) {
+          authContainer.innerHTML = `
+            <a href="login.html" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-4 py-2 rounded-lg text-sm shadow-md transition">
+              Login / Register
+            </a>
+          `;
+        } else {
+          authContainer.innerHTML = `
+            <div class="bg-gray-800 px-4 py-2 rounded-lg border border-gray-700 shadow-md flex items-center gap-3">
+              <span class="text-yellow-400 font-medium text-xs">Akun: ${activeUser}</span>
+              <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs font-bold transition">
+                Logout
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("luxeora_logged_in");
+        cekSesi();
+        alert("Anda telah keluar.");
+      }
+
+      function renderKonten() {
+        document.getElementById("home").innerHTML = `
+          <h2 class="text-3xl font-bold mb-6">Produk Terbaru Luxeora Store</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${semuaProduk()}</div>
+        `;
+
+        let hasil = "";
+        daftarTerlaris().forEach(function (p) {
+          hasil += cardProduk(p);
+        });
+
+        document.getElementById("terlaris").innerHTML = `
+          <h2 class="text-3xl font-bold mb-6">🏆 Produk Terlaris</h2>
+          <p class="mb-5">Produk yang paling banyak diminati pelanggan Luxeora Store.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${hasil}</div>
+        `;
+
+        document.getElementById("promo").innerHTML = `
+          <h2 class="text-3xl font-bold mb-6">🔥 Promo Spesial Hari Ini</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${cardProduk(produkToko[5])}</div>
+        `;
+
+        document.getElementById("tentang").innerHTML = `
+          <section class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-3xl font-bold">Tentang Luxeora Store</h2>
+            <p class="mt-5">Luxeora Store merupakan toko fashion branded premium yang menghadirkan koleksi mewah dengan standar butik internasional.</p>
+            <p class="mt-4">Telah dipercaya pelanggan dari berbagai negara dan menjadi pilihan pecinta fashion premium.</p>
+          </section>
+        `;
+
+        document.getElementById("kontak").innerHTML = `
+          <section class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-3xl font-bold">Kontak Kami</h2>
+            <div class="mt-5 space-y-3">
+              <p><b>WhatsApp :</b> 0812-3456-7890</p>
+              <p><b>Email :</b> luxeorastore@gmail.com</p>
+              <p><b>Alamat :</b> Luxury Street No.10</p>
+            </div>
+          </section>
+        `;
+      }
+
+      function cardProduk(p) {
+        return `
+          <article class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col h-full">
+            <img src="${p.gambar}" onclick="tampilGambar(this.src)" class="w-full h-56 object-cover cursor-pointer">
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-xl font-bold">${p.nama}</h3>
+              <p class="mt-2 flex-1">${p.deskripsi}</p>
+              <div class="mt-3">
+                <span class="text-yellow-500">${p.rating}</span>
+                <span class="text-gray-500">${p.ulasan}</span>
+              </div>
+              <div class="mt-3 h-20">
+                <p class="font-bold text-lg">${p.dollar}</p>
+                <p class="font-bold text-xl text-yellow-600">${p.rupiah}</p>
+              </div>
+              ${p.hargaLama ? `<p class="line-through text-gray-500">${p.hargaLama}</p><p class="text-red-600 font-bold">${p.promo}</p>` : ""}
+              <button onclick="beli('${p.nama}')" class="mt-auto w-full py-3 rounded-full bg-blue-500 text-white hover:bg-yellow-500 hover:text-black transition">
+                Beli Sekarang
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      function semuaProduk() {
+        return produkToko.map((p) => cardProduk(p)).join("");
+      }
+
+      function daftarTerlaris() {
+        return [produkToko[2], produkToko[0], produkToko[4], produkToko[3]];
+      }
+
+      function tampilGambar(src) {
+        let modal = document.getElementById("modalGambar");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.getElementById("gambarBesar").src = src;
+      }
+
+      function tutupGambar() {
+        let modal = document.getElementById("modalGambar");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function beli(nama) {
+        let activeUser = localStorage.getItem("luxeora_logged_in");
+        if (!activeUser) {
+          let lanjut = confirm(
+            "Silakan Login terlebih dahulu untuk membeli produk. Ingin ke halaman login sekarang?",
+          );
+          if (lanjut) {
+            window.location.href = "login.html";
+          }
+          return;
+        }
+        alert(
+          "Terima kasih " +
+            activeUser +
+            ", pesanan produk: " +
+            nama +
+            " akan segera diproses.",
+        );
+      }
+    </script>
+  </body>
+</html>
